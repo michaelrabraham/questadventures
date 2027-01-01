@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Quest Adventures
 ## Notes: Show quest chains in the quest log.
-## OptionalDeps: QuestieDB
+## Dependencies: QuestieDB
 
 Chains.lua
 QuestAdventures.lua

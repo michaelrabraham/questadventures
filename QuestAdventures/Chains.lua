@@ -15,8 +15,7 @@ local function database()
     end
     local db = lib and lib.Quest
     if not db then db = rawget(_G, "QuestDB") end
-    if db and db.GetAllIds and db.name and db.preQuestSingle and db.preQuestGroup
-        and db.childQuests and db.nextQuestInChain then
+    if db and db.GetAllIds and db.name and db.nextQuestInChain then
         return db
     end
 end
@@ -34,9 +33,6 @@ local function build(db)
     local ids = db.GetAllIds()
     for i, id in ipairs(ids) do
         index[id] = index[id] or { before = {}, after = {} }
-        for _, parent in ipairs(db.preQuestSingle(id) or {}) do connect(index, parent, id) end
-        for _, parent in ipairs(db.preQuestGroup(id) or {}) do connect(index, parent, id) end
-        for _, child in ipairs(db.childQuests(id) or {}) do connect(index, id, child) end
         connect(index, id, db.nextQuestInChain(id))
         if i % 100 == 0 then coroutine.yield() end
     end
